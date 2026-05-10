@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SecureAuth — Create Account</title>
+  <meta name="description" content="Create a new SecureAuth account to access your personal dashboard."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-blob blob-1"></div>
+  <div class="bg-blob blob-2"></div>
+  <div class="bg-blob blob-3"></div>
+
+  <div class="auth-container">
+
+    <div class="brand">
+      <div class="brand-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <span class="brand-name">SecureAuth</span>
+    </div>
+
+    <div class="card" id="registerCard">
+      <div class="card-header">
+        <h1 class="card-title">Create account</h1>
+        <p class="card-subtitle">Join SecureAuth and protect your access</p>
+      </div>
+
+      <form id="registerForm" class="form" novalidate>
+
+        <div class="alert" id="registerAlert" role="alert"></div>
+
+        <!-- Full Name -->
+        <div class="form-group" id="regNameGroup">
+          <label class="form-label" for="regName">Full Name</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+            </span>
+            <input type="text" id="regName" name="name" class="form-input" placeholder="John Doe" autocomplete="name" required/>
+          </div>
+          <span class="field-error" id="regNameError"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group" id="regEmailGroup">
+          <label class="form-label" for="regEmail">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </span>
+            <input type="email" id="regEmail" name="email" class="form-input" placeholder="you@example.com" autocomplete="email" required/>
+          </div>
+          <span class="field-error" id="regEmailError"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="form-group" id="regPasswordGroup">
+          <label class="form-label" for="regPassword">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="regPassword" name="password" class="form-input" placeholder="Min 8 characters" autocomplete="new-password" required/>
+            <button type="button" class="toggle-password" id="toggleRegPassword" aria-label="Toggle password visibility">
+              <svg class="eye-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="eye-off-icon hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+          <span class="field-error" id="regPasswordError"></span>
+          <!-- Strength bar -->
+          <div class="strength-bar" id="strengthBar">
+            <div class="strength-track">
+              <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <span class="strength-label" id="strengthLabel"></span>
+          </div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group" id="regConfirmGroup">
+          <label class="form-label" for="regConfirm">Confirm Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4"/>
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </span>
+            <input type="password" id="regConfirm" name="confirm" class="form-input" placeholder="Repeat your password" autocomplete="new-password" required/>
+          </div>
+          <span class="field-error" id="regConfirmError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="registerBtn">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-spinner hidden" id="registerSpinner"></span>
+        </button>
+
+      </form>
+
+      <div class="card-footer">
+        <p>Already have an account? <a href="index.html" class="link">Sign in →</a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="auth.js"></script>
+  <script>
+    // Redirect if already logged in
+    if (Auth.isLoggedIn()) window.location.href = 'dashboard.html';
+
+    // Password toggle
+    document.getElementById('toggleRegPassword').addEventListener('click', function () {
+      const p = document.getElementById('regPassword');
+      const isPass = p.type === 'password';
+      p.type = isPass ? 'text' : 'password';
+      this.querySelector('.eye-icon').classList.toggle('hidden', isPass);
+      this.querySelector('.eye-off-icon').classList.toggle('hidden', !isPass);
+    });
+
+    // Password strength meter
+    document.getElementById('regPassword').addEventListener('input', function () {
+      const val    = this.value;
+      const fill   = document.getElementById('strengthFill');
+      const label  = document.getElementById('strengthLabel');
+      const bar    = document.getElementById('strengthBar');
+
+      if (!val) { bar.style.opacity = '0'; return; }
+      bar.style.opacity = '1';
+
+      let score = 0;
+      if (val.length >= 8)                  score++;
+      if (/[A-Z]/.test(val))               score++;
+      if (/[0-9]/.test(val))               score++;
+      if (/[^A-Za-z0-9]/.test(val))        score++;
+
+      const levels = [
+        { pct: '25%',  cls: 'weak',   text: 'Weak'      },
+        { pct: '50%',  cls: 'fair',   text: 'Fair'      },
+        { pct: '75%',  cls: 'good',   text: 'Good'      },
+        { pct: '100%', cls: 'strong', text: 'Strong ✓'  },
+      ];
+      const lvl   = levels[Math.max(0, score - 1)];
+      fill.style.width      = lvl.pct;
+      fill.className        = 'strength-fill ' + lvl.cls;
+      label.textContent     = lvl.text;
+      label.className       = 'strength-label ' + lvl.cls;
+    });
+
+    // Clear helpers
+    function clearErrors() {
+      ['regNameGroup','regEmailGroup','regPasswordGroup','regConfirmGroup'].forEach(id => {
+        document.getElementById(id).classList.remove('has-error');
+      });
+      ['regNameError','regEmailError','regPasswordError','regConfirmError'].forEach(id => {
+        document.getElementById(id).textContent = '';
+      });
+      const a = document.getElementById('registerAlert');
+      a.className = 'alert'; a.textContent = '';
+    }
+
+    function showFieldError(groupId, errorId, msg) {
+      document.getElementById(groupId).classList.add('has-error');
+      document.getElementById(errorId).textContent = msg;
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      clearErrors();
+
+      const name     = document.getElementById('regName').value.trim();
+      const email    = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const confirm  = document.getElementById('regConfirm').value;
+      let   valid    = true;
+
+      if (!name || name.length < 2) {
+        showFieldError('regNameGroup', 'regNameError', 'Please enter your full name (min 2 chars).');
+        valid = false;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showFieldError('regEmailGroup', 'regEmailError', 'Please enter a valid email address.');
+        valid = false;
+      }
+      if (!password || password.length < 8) {
+        showFieldError('regPasswordGroup', 'regPasswordError', 'Password must be at least 8 characters.');
+        valid = false;
+      }
+      if (password !== confirm) {
+        showFieldError('regConfirmGroup', 'regConfirmError', 'Passwords do not match.');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      const registerBtn = document.getElementById('registerBtn');
+      registerBtn.disabled = true;
+      registerBtn.querySelector('.btn-text').textContent = 'Creating…';
+      document.getElementById('registerSpinner').classList.remove('hidden');
+
+      setTimeout(() => {
+        const result = Auth.register({ name, email, password });
+        const alert  = document.getElementById('registerAlert');
+
+        if (result.success) {
+          alert.className   = 'alert alert-success';
+          alert.textContent = '✓ Account created! Redirecting to login…';
+          setTimeout(() => { window.location.href = 'index.html'; }, 1200);
+        } else {
+          alert.className   = 'alert alert-error';
+          alert.textContent = result.message;
+          registerBtn.disabled = false;
+          registerBtn.querySelector('.btn-text').textContent = 'Create Account';
+          document.getElementById('registerSpinner').classList.add('hidden');
+
+          document.getElementById('registerCard').classList.add('shake');
+          setTimeout(() => document.getElementById('registerCard').classList.remove('shake'), 600);
+        }
+      }, 300);
+    });
+  </script>
+</body>
+</html>
